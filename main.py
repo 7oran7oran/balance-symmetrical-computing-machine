@@ -26,7 +26,7 @@ class LoadBalancer:
         self.round_robin_index = (self.round_robin_index + 1) % len(self.domains)
         return domain
     
-    def time_based(self, window_minutes=5):
+    def time_based(self, window_minutes=3):
         """Rotate domains based on time windows"""
         window_seconds = window_minutes * 60
         time_window = int(time.time() / window_seconds)
